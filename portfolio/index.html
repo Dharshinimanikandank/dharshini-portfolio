@@ -1,0 +1,1430 @@
+<!-- =========================================================
+DHARSHINI M — PREMIUM UX/UI PORTFOLIO
+SENIOR LEVEL VISUAL DIRECTION
+HTML + CSS + JS
+========================================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dharshini M — UX/UI Designer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+RESET
+========================================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#F6F3EE;
+color:#111;
+overflow-x:hidden;
+cursor:none;
+}
+
+/* =========================================================
+GLOBAL
+========================================================= */
+
+:root{
+--bg:#F6F3EE;
+--text:#111111;
+--muted:#666666;
+--card:#FFFFFF;
+--line:rgba(0,0,0,0.08);
+--accent:#8E82FF;
+--ease:cubic-bezier(0.16,1,0.3,1);
+}
+
+.container{
+width:min(1320px,92%);
+margin:auto;
+}
+
+section{
+padding:140px 0;
+position:relative;
+}
+
+img{
+width:100%;
+display:block;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+/* =========================================================
+CUSTOM CURSOR
+========================================================= */
+
+.cursor-dot,
+.cursor-ring{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+border-radius:50%;
+transform:translate(-50%,-50%);
+z-index:9999;
+}
+
+.cursor-dot{
+width:8px;
+height:8px;
+background:#111;
+}
+
+.cursor-ring{
+width:42px;
+height:42px;
+border:1px solid rgba(0,0,0,0.15);
+transition:
+  width .4s var(--ease),
+  height .4s var(--ease),
+  background .4s var(--ease);
+}
+
+/* =========================================================
+BACKGROUND
+========================================================= */
+
+.bg-blur{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:-1;
+background:
+  radial-gradient(circle at 10% 20%, rgba(142,130,255,0.10), transparent 30%),
+  radial-gradient(circle at 90% 10%, rgba(0,0,0,0.03),        transparent 28%),
+  radial-gradient(circle at 50% 100%,rgba(142,130,255,0.08), transparent 30%);
+}
+
+/* =========================================================
+NAVBAR
+========================================================= */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:999;
+background:rgba(10,10,10,0.72);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(255,255,255,0.06);
+}
+
+.nav-inner{
+height:84px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{
+font-size:15px;
+font-weight:800;
+letter-spacing:-0.03em;
+color:#F6F3EE;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:34px;
+}
+
+.nav-links a{
+font-size:14px;
+font-weight:500;
+color:rgba(255,255,255,0.68);
+transition:.4s var(--ease);
+}
+
+.nav-links a:hover{
+color:#FFFFFF;
+}
+
+.resume-btn{
+padding:14px 24px;
+background:#FFFFFF;
+color:#111111 !important;
+border-radius:999px;
+border:1px solid rgba(255,255,255,0.12);
+font-weight:500;
+transition:
+  transform .4s var(--ease),
+  font-weight .4s var(--ease),
+  letter-spacing .4s var(--ease);
+}
+
+.resume-btn:hover{
+transform:translateY(-3px);
+font-weight:700;
+letter-spacing:-0.01em;
+background:#FFFFFF;
+color:#111111 !important;
+}
+
+/* =========================================================
+HERO
+========================================================= */
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;        /* ← FIXED: column so bar sits at bottom */
+justify-content:center;
+padding-top:100px;
+padding-bottom:0;
+overflow:hidden;
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1.1fr 0.9fr;
+gap:40px;
+align-items:center;
+flex:1;                        /* ← takes all remaining height */
+padding-bottom:48px;          /* ← breathing room above the bar */
+}
+
+/* =========================================================
+LEFT HERO
+========================================================= */
+
+.hero-label{
+font-size:13px;
+letter-spacing:.16em;
+text-transform:uppercase;
+color:#777;
+margin-bottom:24px;
+opacity:0;
+animation:fadeUp 1s var(--ease) forwards;
+}
+
+.hero h1{
+font-family:'Manrope',sans-serif;
+font-size:clamp(5rem,10vw,9rem);
+line-height:0.88;
+letter-spacing:-0.10em;
+font-weight:800;
+max-width:760px;
+}
+
+.mask{
+overflow:visible;
+padding-bottom:20px;
+}
+
+.reveal-line{
+display:block;
+transform:translateY(120%);
+animation:textReveal 1.2s var(--ease) forwards;
+}
+
+.reveal-line:nth-child(2){
+animation-delay:.08s;
+}
+
+.hero-description{
+margin-top:42px;
+max-width:720px;
+font-size:18px;
+line-height:2;
+color:#5F5F67;
+opacity:0;
+animation:fadeUp 1s var(--ease) forwards;
+animation-delay:.4s;
+}
+
+.hero-focus{
+margin-top:24px;
+font-size:15px;
+font-weight:600;
+color:var(--accent);
+opacity:0;
+animation:fadeUp 1s var(--ease) forwards;
+animation-delay:.6s;
+}
+
+.hero-buttons{
+margin-top:54px;
+display:flex;
+gap:18px;
+opacity:0;
+animation:fadeUp 1s var(--ease) forwards;
+animation-delay:.8s;
+}
+
+.primary-btn{
+padding:18px 32px;
+background:#111;
+color:white;
+border-radius:999px;
+font-weight:600;
+transition:.45s var(--ease);
+}
+
+.primary-btn:hover{
+transform:translateY(-5px);
+box-shadow:0 20px 40px rgba(0,0,0,0.10);
+}
+
+.secondary-btn{
+padding:18px 32px;
+border-radius:999px;
+background:white;
+border:1px solid rgba(0,0,0,0.08);
+transition:.45s var(--ease);
+}
+
+.secondary-btn:hover{
+transform:translateY(-5px);
+background:#111;
+color:white;
+}
+
+/* =========================================================
+HERO BOTTOM BAR  — spacing fixed
+========================================================= */
+
+.hero-bar-wrap{
+  width:100%;
+  padding:0;
+  border-top:1px solid rgba(0,0,0,0.08);
+  background:transparent;
+}
+
+.hero-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 0;             /* ← vertical breathing room */
+  width:min(1320px,92%);
+  margin-inline:auto;         /* ← aligned with .container */
+}
+
+/* Left — pulsing dot + text */
+.hero-bar-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.bar-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#2B4D38;
+  flex-shrink:0;
+  animation:barDotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes barDotPulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.3;transform:scale(0.7)}
+}
+
+.bar-text{
+  font-size:12px;
+  color:rgba(11,10,8,0.40);
+  letter-spacing:0.04em;
+  font-weight:400;
+}
+
+/* Right — pill tags with circle bullets */
+.hero-bar-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.bar-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  padding:6px 14px;
+  border:1px solid rgba(11,10,8,0.12);
+  border-radius:50px;
+  color:rgba(11,10,8,0.55);
+  font-weight:400;
+  transition:border-color 0.2s,color 0.2s;
+}
+
+.bar-tag::before{
+  content:'';
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:rgba(11,10,8,0.20);
+  flex-shrink:0;
+}
+
+.bar-tag:hover{
+  border-color:rgba(11,10,8,0.35);
+  color:rgba(11,10,8,0.85);
+}
+
+.bar-tag:hover::before{
+  background:#2B4D38;
+}
+
+/* =========================================================
+RIGHT HERO VISUAL
+========================================================= */
+
+.hero-visual{
+position:relative;
+height:760px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.glass-main{
+position:absolute;
+width:440px;
+height:520px;
+background:rgba(255,255,255,0.52);
+border:1px solid rgba(255,255,255,0.7);
+backdrop-filter:blur(26px);
+-webkit-backdrop-filter:blur(26px);
+border-radius:42px;
+box-shadow:0 40px 120px rgba(0,0,0,0.08);
+transform:rotate(-10deg);
+animation:float 8s ease-in-out infinite;
+}
+
+.float-card{
+position:absolute;
+background:white;
+padding:22px 24px;
+border-radius:24px;
+box-shadow:0 24px 60px rgba(0,0,0,0.08);
+transition:.5s var(--ease);
+}
+
+.float-card:hover{
+transform:translateY(-8px);
+}
+
+.card-1{
+top:90px;
+right:20px;
+width:240px;
+animation:float 6s ease-in-out infinite;
+}
+
+.card-2{
+bottom:110px;
+left:20px;
+width:260px;
+animation:float 7s ease-in-out infinite .5s;
+}
+
+.card-3{
+top:340px;
+right:-30px;
+width:200px;
+animation:float 8s ease-in-out infinite 1s;
+}
+
+.float-title{
+font-size:14px;
+font-weight:700;
+margin-bottom:8px;
+}
+
+.float-text{
+font-size:14px;
+line-height:1.8;
+color:#666;
+}
+
+.purple-dot{
+width:14px;
+height:14px;
+background:var(--accent);
+border-radius:50%;
+margin-bottom:16px;
+}
+
+
+.glass-main{
+position:absolute;
+width:440px;
+height:520px;
+background:rgba(255,255,255,0.45);
+border:1px solid rgba(255,255,255,0.7);
+backdrop-filter:blur(26px);
+-webkit-backdrop-filter:blur(26px);
+border-radius:42px;
+box-shadow:0 40px 120px rgba(0,0,0,0.08);
+transform:rotate(-10deg);
+animation:float 8s ease-in-out infinite;
+overflow:hidden;
+
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* IMAGE AREA */
+.glass-image{
+width:440px;
+height:520px;
+border-radius:32px;
+overflow:hidden;
+position:relative;
+z-index:2;
+}
+
+/* IMAGE */
+.glass-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+/* SOFT GLOW */
+.glass-main::before{
+content:"";
+position:absolute;
+width:440px;
+height:520px;
+background:radial-gradient(
+circle,
+rgba(132,94,247,0.18),
+transparent 70%
+);
+
+top:-60px;
+right:-40px;
+filter:blur(10px);
+}
+
+
+
+
+
+
+/* =========================================================
+TICKER
+========================================================= */
+
+.ticker{
+background:#0B0A08;
+padding:14px 0;
+overflow:hidden;
+}
+
+.ticker-track{
+display:flex;
+white-space:nowrap;
+animation:scroll 24s linear infinite;
+}
+
+@keyframes scroll{
+from{transform:translateX(0)}
+to{transform:translateX(-50%)}
+}
+
+.ticker-item{
+display:inline-flex;
+align-items:center;
+gap:24px;
+font-size:11px;
+letter-spacing:0.18em;
+text-transform:uppercase;
+color:rgba(243,240,233,0.30);
+padding:0 24px;
+}
+
+.ticker:hover .ticker-track{
+animation-play-state:paused;
+}
+
+
+
+/* =========================================================
+SECTION DIVIDER (CLEAN VERSION)
+========================================================= */
+
+.sec-divider{
+width:min(1320px,92%);
+margin:0 auto;
+height:1px;
+background:linear-gradient(
+90deg,
+transparent,
+rgba(0,0,0,0.10),
+transparent
+);
+}
+
+/* =========================================================
+SECTION TITLES
+========================================================= */
+
+.section-label{
+font-size:13px;
+letter-spacing:.16em;
+text-transform:uppercase;
+color:#777;
+margin-bottom:28px;
+}
+
+.section-title{
+font-family:'Manrope',sans-serif;
+font-size:clamp(3rem,7vw,5.8rem);
+line-height:.92;
+letter-spacing:-0.08em;
+max-width:1000px;
+}
+
+/* =========================================================
+WORK SECTION
+========================================================= */
+
+.work-layout{
+margin-top:90px;
+display:grid;
+grid-template-columns:0.9fr 1.1fr;
+gap:60px;
+align-items:start;
+}
+
+.project-image{
+position:sticky;
+top:130px;
+border-radius:40px;
+overflow:hidden;
+box-shadow:0 40px 120px rgba(0,0,0,0.08);
+background:#111;
+}
+
+.project-image img{
+height:860px;
+object-fit:cover;
+transform:scale(1);
+transition:
+  transform 1.8s cubic-bezier(0.16,1,0.3,1),
+  filter 1.2s ease;
+animation:projectFloat 7s ease-in-out infinite;
+will-change:transform;
+}
+
+.project-image:hover img{
+transform:scale(1.035);
+filter:brightness(1.03);
+}
+
+.project-content{
+display:flex;
+flex-direction:column;
+}
+
+.project-name{
+font-family:'Manrope',sans-serif;
+font-size:5rem;
+line-height:.92;
+letter-spacing:-0.08em;
+margin-bottom:30px;
+}
+
+.project-sub{
+font-size:20px;
+line-height:2;
+color:#5F5F67;
+margin-bottom:44px;
+}
+
+.info-section{
+padding:34px 0;
+border-top:1px solid rgba(0,0,0,0.08);
+}
+
+.info-section h4{
+font-size:13px;
+letter-spacing:.14em;
+text-transform:uppercase;
+margin-bottom:18px;
+}
+
+.info-section p{
+font-size:17px;
+line-height:2;
+color:#5E5E65;
+}
+
+.case-btn{
+margin-top:40px;
+display:inline-flex;
+align-items:center;
+padding:18px 32px;
+background:#111;
+color:white;
+border-radius:999px;
+width:fit-content;
+font-weight:600;
+transition:.45s var(--ease);
+}
+
+.case-btn:hover{
+transform:translateY(-5px);
+}
+
+/* =========================================================
+ABOUT
+========================================================= */
+
+.about-grid{
+display:grid;
+grid-template-columns:0.8fr 1.2fr;
+gap:120px;
+align-items:start;
+}
+
+.about-big{
+font-family:'Manrope',sans-serif;
+font-size:clamp(3.6rem,6vw,6rem);
+line-height:0.94;
+letter-spacing:-0.08em;
+position:sticky;
+top:140px;
+}
+
+.about-content{
+display:flex;
+flex-direction:column;
+gap:40px;
+padding-top:10px;
+}
+
+.about-content p{
+font-size:22px;
+line-height:1.9;
+color:#4A4A52;
+max-width:760px;
+}
+
+.about-content p:first-child{
+font-size:32px;
+line-height:1.5;
+color:#111;
+font-weight:500;
+letter-spacing:-0.03em;
+}
+
+/* =========================================================
+CAPABILITIES
+========================================================= */
+
+.cap-grid{
+margin-top:90px;
+display:grid;
+grid-template-columns:repeat(12,1fr);
+gap:24px;
+}
+
+.cap-card{
+background:white;
+padding:38px;
+border-radius:32px;
+box-shadow:0 20px 50px rgba(0,0,0,0.04);
+transition:.5s var(--ease);
+min-height:240px;
+}
+
+.cap-card:hover{
+transform:translateY(-8px);
+}
+
+.cap-card.large{
+grid-column:span 6;
+}
+
+.cap-card.small{
+grid-column:span 3;
+}
+
+.cap-card h3{
+font-family:'Manrope',sans-serif;
+font-size:28px;
+letter-spacing:-0.05em;
+margin-bottom:20px;
+}
+
+.cap-card p{
+font-size:16px;
+line-height:2;
+color:#666;
+}
+
+/* =========================================================
+CONTACT
+========================================================= */
+
+.contact{
+text-align:center;
+}
+
+.contact h2{
+font-family:'Manrope',sans-serif;
+font-size:clamp(4rem,9vw,8rem);
+line-height:0.88;
+letter-spacing:-0.09em;
+}
+
+.contact p{
+margin-top:30px;
+font-size:19px;
+line-height:2;
+color:#666;
+max-width:820px;
+margin-inline:auto;
+}
+
+.contact-links{
+margin-top:60px;
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+}
+
+.contact-links a{
+padding:18px 28px;
+background:white;
+border-radius:999px;
+box-shadow:0 12px 30px rgba(0,0,0,0.05);
+transition:.45s var(--ease);
+font-weight:500;
+}
+
+.contact-links a:hover{
+transform:translateY(-5px);
+background:#111;
+color:white;
+}
+
+.location{
+margin-top:40px;
+font-size:15px;
+color:#777;
+}
+
+/* =========================================================
+FOOTER
+========================================================= */
+
+footer{
+position:relative;
+width:100%;
+padding:70px 0;
+background:rgba(10,10,10,0.72);
+backdrop-filter:blur(20px);
+-webkit-backdrop-filter:blur(20px);
+border-top:1px solid rgba(255,255,255,0.06);
+}
+
+.footer-inner{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.footer-left h4{
+font-family:'Manrope',sans-serif;
+margin-bottom:12px;
+font-size:22px;
+letter-spacing:-0.03em;
+color:#F5F5F5;
+}
+
+.footer-left p{
+max-width:440px;
+line-height:1.9;
+font-size:15px;
+color:rgba(255,255,255,0.62);
+}
+
+.footer-left p:last-child{
+margin-top:16px;
+color:rgba(255,255,255,0.34);
+}
+
+.footer-links{
+display:flex;
+gap:24px;
+flex-wrap:wrap;
+}
+
+.footer-links a{
+font-size:15px;
+color:rgba(255,255,255,0.68);
+transition:.4s var(--ease);
+}
+
+.footer-links a:hover{
+color:#FFFFFF;
+}
+
+/* =========================================================
+REVEAL
+========================================================= */
+
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:1s var(--ease);
+}
+
+.reveal.active{
+opacity:1;
+transform:none;
+}
+
+/* =========================================================
+ANIMATIONS
+========================================================= */
+
+@keyframes textReveal{
+to{transform:translateY(0)}
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0px)}
+50%{transform:translateY(-18px)}
+}
+
+@keyframes projectFloat{
+0%,100%{transform:translateY(0px) scale(1)}
+50%{transform:translateY(-10px) scale(1.01)}
+}
+
+/* =========================================================
+RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px){
+
+.hero-grid,
+.work-layout,
+.about-grid{
+grid-template-columns:1fr;
+}
+
+.hero-visual{
+height:560px;
+}
+
+.project-image{
+position:relative;
+top:0;
+}
+
+.project-image img{
+height:auto;
+}
+
+.about-big{
+position:relative;
+top:0;
+}
+
+.cap-card.large,
+.cap-card.small{
+grid-column:span 12;
+}
+
+}
+
+@media(max-width:780px){
+
+.hero h1{
+font-size:4.8rem;
+}
+
+.project-name{
+font-size:3.5rem;
+}
+
+.contact h2{
+font-size:4rem;
+}
+
+.nav-links{
+display:none;
+}
+
+section{
+padding:80px 0;
+}
+
+.hero-visual{
+display:none;
+}
+
+body{
+cursor:auto;
+}
+
+.cursor-dot,
+.cursor-ring{
+display:none;
+}
+
+.hero-bar{
+flex-direction:column;
+align-items:flex-start;
+gap:12px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg-blur"></div>
+
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<!-- =========================================================
+NAVBAR
+========================================================= -->
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo">Dharshini M</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+      <a href="resume.pdf" target="_blank" class="resume-btn">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<!-- =========================================================
+HERO
+========================================================= -->
+
+<section class="hero">
+
+  <!-- HERO GRID — content + visual -->
+  <div class="container hero-grid">
+
+    <!-- LEFT -->
+    <div>
+      <p class="hero-label">UX/UI Designer · India</p>
+
+      <div class="mask">
+        <h1>
+          <span class="reveal-line">Design that understands</span>
+          <span class="reveal-line">the person using it.</span>
+        </h1>
+      </div>
+
+      <p class="hero-description">
+        I design end-to-end digital experiences — from research, user flows, and interaction design to high-fidelity interfaces in Figma. My focus is on creating clear, intuitive, and accessible product experiences that respond thoughtfully to real user needs and behaviors.
+      </p>
+
+      <p class="hero-focus">
+        Focused on interaction design, accessibility, and human-centered product experiences.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#work" class="primary-btn">Explore Works →</a>
+        <a href="#contact" class="secondary-btn">Get in Touch</a>
+      </div>
+    </div>
+
+    <!-- RIGHT VISUAL -->
+   <!-- RIGHT VISUAL -->
+<div class="hero-visual">
+
+  <!-- GLASS PANEL -->
+  <div class="glass-main">
+
+    <!-- CENTER IMAGE -->
+    <div class="glass-image">
+      <img src="your-image.png" alt="UX Preview">
+    </div>
+
+  </div>
+
+  <!-- FLOATING CARD 1 -->
+  <div class="float-card card-1">
+    <div class="purple-dot"></div>
+    <div class="float-title">Research-Led UX</div>
+    <div class="float-text">
+      Design decisions shaped through behavior, interaction patterns, and user understanding.
+    </div>
+  </div>
+
+  <!-- FLOATING CARD 2 -->
+  <div class="float-card card-2">
+    <div class="purple-dot"></div>
+    <div class="float-title">Accessibility</div>
+    <div class="float-text">
+      Design systems focused on reducing friction and improving usability across different user contexts.
+    </div>
+  </div>
+
+  <!-- FLOATING CARD 3 -->
+  <div class="float-card card-3">
+    <div class="purple-dot"></div>
+    <div class="float-title">Interaction Systems</div>
+    <div class="float-text">
+      Structured interfaces designed for clarity, familiarity, and intuitive communication.
+    </div>
+  </div>
+
+</div>
+
+  </div><!-- end hero-grid -->
+
+  <!-- HERO BOTTOM BAR — full width, flush to section bottom -->
+  <div class="hero-bar-wrap">
+    <div class="hero-bar">
+      <div class="hero-bar-left">
+        <span class="bar-dot"></span>
+        <span class="bar-text">Currently available for UX + Product Design roles</span>
+      </div>
+      <div class="hero-bar-right">
+        <span class="bar-tag">Voice UX</span>
+        <span class="bar-tag">Figma</span>
+        <span class="bar-tag">Accessibility</span>
+        <span class="bar-tag">Research-led</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">
+      User Research <span>◆</span> Interaction Design <span>◆</span>
+      Voice UX <span>◆</span> Figma <span>◆</span> Accessibility <span>◆</span>
+      Design Systems <span>◆</span> Wireframing <span>◆</span> Emotional Design <span>◆</span>
+    </span>
+    <span class="ticker-item">
+      User Research <span>◆</span> Interaction Design <span>◆</span>
+      Voice UX <span>◆</span> Figma <span>◆</span> Accessibility <span>◆</span>
+      Design Systems <span>◆</span> Wireframing <span>◆</span> Emotional Design <span>◆</span>
+    </span>
+  </div>
+</div>
+
+
+
+
+<!-- DIVIDER -->
+<div class="sec-divider"></div>
+
+
+<!-- =========================================================
+WORK
+========================================================= -->
+
+<section id="work">
+  <div class="container">
+
+    <p class="section-label reveal">Selected Work</p>
+
+    <h2 class="section-title reveal">
+      Designing systems that respond thoughtfully to human behavior and emotional interaction.
+    </h2>
+
+    <div class="work-layout">
+
+      <!-- LEFT IMAGE -->
+      <div class="project-image reveal">
+        <img src="project-cover.jpg" alt="STAY Voice">
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div class="project-content reveal">
+
+        <h3 class="project-name">STAY Voice</h3>
+
+        <p class="project-sub">
+          A voice-first UX system designed to support users during emotionally overwhelming moments through natural conversation and low-friction interaction design.
+        </p>
+
+        <div class="info-section">
+          <h4>Overview</h4>
+          <p>
+            STAY Voice explores how digital products can respond to emotional states instead of only functional inputs. Most support systems require users to type, navigate, or explain themselves clearly during moments when their mental capacity is already reduced. This project rethinks that experience through voice-first interaction and emotionally considerate UX flows.
+          </p>
+        </div>
+
+        <div class="info-section">
+          <h4>Focus Areas</h4>
+          <p>
+            Voice UX · Conversational Interaction Design · Emotional UX · Accessibility · Cognitive Load Reduction · Trust-Based Interaction
+          </p>
+        </div>
+
+        <div class="info-section">
+          <h4>What I Designed</h4>
+          <p>
+            End-to-end UX flows covering onboarding, active conversation states, silence handling, emotional closure, and accessibility-focused interaction patterns · Companion selection and personalized voice interaction flows designed to create familiarity, emotional comfort, and low-pressure communication experiences · High-fidelity interface system in Figma with structured components and low-friction interaction design
+          </p>
+        </div>
+
+        <div class="info-section">
+          <h4>Outcome</h4>
+          <p>
+            Designed to reduce interaction stress during emotionally vulnerable situations by simplifying communication and reducing the cognitive effort required to interact with digital systems.
+          </p>
+        </div>
+
+        <a href="https://www.figma.com/proto/pMidMbuoQ0APeCToZyO5GM/case-study?node-id=769-7110&p=f&t=qq6Fbo8HATzo80H1-1&scaling=min-zoom&content-scaling=fixed&page-id=769%3A7109&starting-point-node-id=769%3A7110"
+           target="_blank"
+           class="case-btn">
+          View Case Study →
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="sec-divider"></div>
+
+<!-- =========================================================
+ABOUT
+========================================================= -->
+
+<section id="about">
+  <div class="container about-grid">
+
+    <div class="about-big reveal">
+      <p class="section-label reveal">About</p>
+      Creating digital experiences that feel thoughtful, accessible, and emotionally aware.
+    </div>
+
+    <div class="about-content">
+      <p class="reveal">
+        I'm a UX/UI Designer focused on creating thoughtful digital experiences that feel intuitive, accessible, and easy to navigate in real-world situations.
+      </p>
+      <p class="reveal">
+        My approach combines user research, interaction design, and interface systems to simplify how people interact with products — especially during moments of confusion, friction, or cognitive overload.
+      </p>
+      <p class="reveal">
+        I'm particularly interested in interaction clarity, accessibility, and designing systems that adapt thoughtfully to different user behaviors and contexts.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="sec-divider"></div>
+
+<!-- =========================================================
+CAPABILITIES
+========================================================= -->
+
+<section id="capabilities">
+  <div class="container">
+
+    <p class="section-label reveal">Capabilities</p>
+
+    <h2 class="section-title reveal">
+      Built through interaction thinking, structured systems, and user-focused design practice.
+    </h2>
+
+    <div class="cap-grid">
+
+      <div class="cap-card large reveal">
+        <h3>UX Thinking</h3>
+        <p>User Research · User Flows · Information Architecture · Competitive Analysis · Voice UX</p>
+      </div>
+
+      <div class="cap-card small reveal">
+        <h3>Tools</h3>
+        <p>Figma · FigJam · Prototyping</p>
+      </div>
+
+      <div class="cap-card small reveal">
+        <h3>Technical</h3>
+        <p>HTML · CSS · Manual Testing</p>
+      </div>
+
+      <div class="cap-card small reveal">
+        <h3>UI Design</h3>
+        <p>High-Fidelity UI · Design Systems · Visual Hierarchy · Responsive Design</p>
+      </div>
+
+      <div class="cap-card large reveal">
+        <h3>Interaction Design</h3>
+        <p>Wireframing · Interaction Patterns · Conversational UX · Interaction Systems</p>
+      </div>
+
+      <div class="cap-card large reveal">
+        <h3>Accessibility</h3>
+        <p>Accessibility Design · Cognitive Load Reduction · Inclusive Interaction</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="sec-divider"></div>
+
+<!-- =========================================================
+CONTACT
+========================================================= -->
+
+<section id="contact">
+  <div class="container contact">
+
+    <p class="section-label reveal">Let's Connect</p>
+
+    <h2 class="reveal">
+      Thoughtful digital<br>
+      experiences built<br>
+      with clarity.
+    </h2>
+
+    <p class="reveal">
+      I design experiences that feel simple, clear, and intentional.
+      My focus is on reducing friction and improving how people interact with digital products.
+    </p>
+
+    <div class="contact-links reveal">
+      <a href="mailto:dharshinim202@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/dharshini-m-828430285" target="_blank">LinkedIn</a>
+      <a href="resume.pdf" target="_blank">Resume</a>
+    </div>
+
+    <p class="location reveal"></p>
+
+  </div>
+</section>
+
+<!-- =========================================================
+FOOTER
+========================================================= -->
+
+<footer>
+  <div class="container footer-inner">
+
+    <div class="footer-left">
+      <h4>Dharshini M</h4>
+      <p>Designed with focus on clarity, accessibility, and human-centered interaction.</p>
+      <p style="margin-top:16px;color:#999;">© 2026 Dharshini M</p>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="resume.pdf" target="_blank">Resume</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+
+/* =========================================================
+SCROLL REVEAL
+========================================================= */
+
+const reveals = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('active');
+    }
+  });
+},{ threshold: 0.08 });
+
+reveals.forEach(el => observer.observe(el));
+
+/* =========================================================
+CURSOR
+========================================================= */
+
+const dot  = document.querySelector('.cursor-dot');
+const ring = document.querySelector('.cursor-ring');
+
+let mouseX = 0;
+let mouseY = 0;
+let ringX  = 0;
+let ringY  = 0;
+
+window.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  dot.style.left = mouseX + 'px';
+  dot.style.top  = mouseY + 'px';
+});
+
+function animateCursor(){
+  ringX += (mouseX - ringX) * 0.15;
+  ringY += (mouseY - ringY) * 0.15;
+  ring.style.left = ringX + 'px';
+  ring.style.top  = ringY + 'px';
+  requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+</script>
+
+</body>
+</html>
